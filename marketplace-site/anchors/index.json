@@ -4424,6 +4424,38 @@
     "wss://relay.damus.io"
    ],
    "relay_publish_ok": true,
+   "ots": "bitcoin",
+   "external_probe": {
+    "probed_from": "external (nightly anchor host)",
+    "/directory.json": "ok",
+    "/live/snapshot.json": "ok",
+    "/live/models.json": "ok",
+    "/live/uptime.json": "ok",
+    "/mcp": "ok (13 tools)"
+   },
+   "ots_bitcoin_blocks": [
+    979279,
+    979304,
+    979320
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "event_id": "bbff85723cf0e8514ab41bfb8497cbb4f4d289e76d8713f4e5b5819da347d193",
+   "created_at": 1796816702,
+   "digests": {
+    "/directory.json": "dd987c02376c13538e8b644721f5d92be965dcb7b9356822671b1bb7ec4f9251",
+    "/live/snapshot.json": "c3f6c276d29f3535d139256ed2c876d20f8a266b68b5b73d9964be3782909fb0",
+    "/live/models.json": "59dd713de521543cad1d17451b257738b350735ed9bd9776b7b54bc3c0578e78",
+    "/live/uptime.json": "a5e386e144dee5745f426be520341b72ff5550f4f3d2c929efaea95f2d2381c9"
+   },
+   "relays": [
+    "wss://nos.lol",
+    "wss://relay.primal.net",
+    "wss://nostr.bitcoiner.social",
+    "wss://relay.damus.io"
+   ],
+   "relay_publish_ok": true,
    "ots": "pending",
    "external_probe": {
     "probed_from": "external (nightly anchor host)",
