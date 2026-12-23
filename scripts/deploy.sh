@@ -33,6 +33,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# The build takes the working tree, so a folder with uncommitted changes would ship
+# them — someone else's unfinished work included. The shared guard refuses; the
+# deliberate override is DEPLOY_DIRTY=1. `npm run deploy` runs it before the build
+# as well; this line covers running this file directly. A missing guard stops here.
+"$HOME/bin/deploy-guard"
+
 if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
   TOKEN_FILE="$HOME/secure/cloudflare-deploy-token"
   if [ -f "$TOKEN_FILE" ]; then

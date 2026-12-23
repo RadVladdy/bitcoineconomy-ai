@@ -15,6 +15,12 @@ is silently reverted. Never edit them; edit `src/_raw/`.
 - **Push does NOT deploy anything. `npm run deploy` does.** One command, both surfaces:
   the main Worker (`dist/` as assets, root `wrangler.jsonc`) and the marketplace Worker
   in `marketplace-site/`. `npm run deploy main` / `npm run deploy marketplace` for one.
+- **A deploy refuses a folder with uncommitted changes (2026-12-22).** `npm run deploy` runs the
+  shared `~/bin/deploy-guard` before the build and `scripts/deploy.sh` runs it again. Any
+  modified, staged or untracked file stops it with the list; a clean folder names the commit
+  going live. If the changes are another session's, leave them and deploy from a clean
+  worktree. `DEPLOY_DIRTY=1 npm run deploy` is the deliberate override, never a way past
+  someone else's work.
 - **This line was FALSE between an unknown date and 2026-08-05, which is the reason it
   now reads this way.** It claimed push did not deploy while the main site was in fact
   wired to **Workers Builds** and auto-deploying on every push — a push believed to be
